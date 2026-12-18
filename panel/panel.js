@@ -1,7 +1,7 @@
 (() => {
   const top = document.createElement('div');
   top.id = 'pwd-top';
-  top.innerHTML = '<span>🐳 xaviTIC · Docker Playground</span><span class="sub" id="pwd-clock"></span>';
+  top.innerHTML = '<span>xaviTIC · (PWD)</span><span class="sub" id="pwd-clock"></span>';
 
   const side = document.createElement('div');
   side.id = 'pwd-side';
