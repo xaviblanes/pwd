@@ -1,4 +1,4 @@
-# xaviTIC
+# xaviTIC (PWD)
 
 Entorn lleuger de terminal web efímera amb **Docker-in-Docker (DinD)** aïllat, basat en **DumbTerm**. Ideal per a fer proves ràpides de contenidors des del navegador sense embrutar ni comprometre el sistema amfitrió.
 
