@@ -31,7 +31,8 @@ cd pwd
 ### 2. Construeix i arranca l'entorn
 Executa la comanda següent per a compilar la imatge amb el client CLI de Docker i alçar els contenidors en segon pla:
 ```bash
-sudo docker compose up -d --build
+sudo docker compose up -d --build --force-recreate
+
 ```
 
 ### 3. Accedeix des del navegador
