@@ -1,0 +1,44 @@
+services:
+  dind-daemon:
+    image: docker:27-dind
+    container_name: dumbterm-dind
+    restart: unless-stopped
+    privileged: true
+    environment:
+      DOCKER_TLS_CERTDIR: ""
+    tmpfs:
+      - /var/lib/docker:size=4g
+    ports:
+      - "127.0.0.1:8000-8100:8000-8100"   # rango de puertos para tus contenedores
+    healthcheck:
+      test: ["CMD", "docker", "info"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  dumbterm:
+    build: .
+    container_name: dumbterm
+    restart: unless-stopped
+    depends_on:
+      dind-daemon:
+        condition: service_healthy
+    expose:
+      - "3000"                  # ya no se publica; entra por el panel
+    environment:
+      TZ: Europe/Madrid
+      SITE_TITLE: xaviTIC
+      BASE_URL: http://localhost:3000   # URL pública, la del panel
+      DOCKER_HOST: tcp://dind-daemon:2375
+
+  panel:
+    image: nginx:alpine
+    container_name: dumbterm-panel
+    restart: unless-stopped
+    depends_on:
+      - dumbterm
+    ports:
+      - "127.0.0.1:3000:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./panel:/usr/share/panel:ro
