@@ -43,4 +43,4 @@ Obri el navegador i entra a:
 ```text
 http://localhost:3000
 ```
-*(Si l'has desplegat en un servidor remot, substitueix `localhost` per la IP del servidor).*
+*(Si no estàs en el servidor has de posar l'IP del servidor).*
