@@ -9,7 +9,7 @@ services:
     tmpfs:
       - /var/lib/docker:size=4g
     ports:
-      - "8000-8100:8000-8100"   # rango de puertos para tus contenedores
+      - "8000-8100:8000-8100"   # rango de ports per als teus contenidors
     healthcheck:
       test: ["CMD", "docker", "info"]
       interval: 5s
@@ -24,11 +24,11 @@ services:
       dind-daemon:
         condition: service_healthy
     expose:
-      - "3000"                  # ya no se publica; entra por el panel
+      - "3000"
     environment:
       TZ: Europe/Madrid
       SITE_TITLE: xaviTIC
-      BASE_URL: http://192.168.0.24:3000   # URL pública, la del panel
+      BASE_URL: http://192.168.x.x:3000   # URL pública, la del server
       DOCKER_HOST: tcp://dind-daemon:2375
 
   panel:
