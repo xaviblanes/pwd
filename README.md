@@ -28,7 +28,10 @@ git clone https://github.com/xaviblanes/pwd.git
 cd pwd
 ```
 
-### 2. Construeix i arranca l'entorn
+### 2. Posa la IP del server
+En docker-compose.yml posa en BASE_URL: http://192.168.x.x:3000   la URL pública, la del server
+
+### 3. Construeix i arranca l'entorn
 Executa la comanda següent per a compilar la imatge amb el client CLI de Docker i alçar els contenidors en segon pla:
 ```bash
 sudo docker compose up -d --build --force-recreate
